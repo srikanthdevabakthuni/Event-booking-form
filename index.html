@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Event Booking</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Arial;
+
+  /* Background Image */
+  background: url('https://images.unsplash.com/photo-1515169067865-5387ec356754') no-repeat center center/cover;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+/* Form Box */
+.form{
+  background: rgba(255,255,255,0.9); /* transparent white */
+  padding:20px;
+  width:320px;
+  border-radius:10px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.3);
+}
+
+h2{
+  text-align:center;
+  margin-bottom:15px;
+}
+
+input, select{
+  width:100%;
+  padding:8px;
+  margin:6px 0;
+  border-radius:5px;
+  border:1px solid #ccc;
+}
+
+button{
+  width:100%;
+  padding:10px;
+  background:#6366f1;
+  color:white;
+  border:none;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#4f46e5;
+}
+
+.error{
+  color:red;
+  font-size:12px;
+}
+
+.success{
+  color:green;
+  text-align:center;
+  margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="form">
+  <h2>Event Booking</h2>
+
+  <form id="form">
+
+    <input type="text" id="name" placeholder="Full Name">
+    <div class="error" id="nameError"></div>
+
+    <input type="email" id="email" placeholder="Email">
+    <div class="error" id="emailError"></div>
+
+    <input type="tel" id="phone" placeholder="Phone">
+    <div class="error" id="phoneError"></div>
+
+    <select id="event">
+      <option value="">Select Event Type</option>
+      <option>Workshop</option>
+      <option>Concert</option>
+      <option>Seminar</option>
+    </select>
+    <div class="error" id="eventError"></div>
+
+    <input type="number" id="tickets" placeholder="Number of Tickets">
+    <div class="error" id="ticketError"></div>
+
+    <input type="date" id="date">
+    <div class="error" id="dateError"></div>
+
+    <button type="submit">Book Now</button>
+
+    <div class="success" id="successMsg"></div>
+
+  </form>
+</div>
+
+<script>
+document.getElementById("form").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  let valid = true;
+
+  let name = name.value.trim();
+  let email = email.value.trim();
+  let phone = phone.value.trim();
+  let event = document.getElementById("event").value;
+  let tickets = tickets.value;
+  let date = date.value;
+
+  document.querySelectorAll(".error").forEach(e => e.innerText = "");
+  successMsg.innerText = "";
+
+  if(!/^[A-Za-z ]+$/.test(name)){
+    nameError.innerText = "Only alphabets allowed";
+    valid = false;
+  }
+
+  if(!/^[^ ]+@[^ ]+\.[a-z]{2,3}$/.test(email)){
+    emailError.innerText = "Enter valid email";
+    valid = false;
+  }
+
+  if(!/^[0-9]{10}$/.test(phone)){
+    phoneError.innerText = "Enter 10-digit phone number";
+    valid = false;
+  }
+
+  if(event === ""){
+    eventError.innerText = "Please select event type";
+    valid = false;
+  }
+
+  if(tickets < 1){
+    ticketError.innerText = "Minimum 1 ticket required";
+    valid = false;
+  }
+
+  if(date === ""){
+    dateError.innerText = "Please select date";
+    valid = false;
+  }
+
+  if(valid){
+    successMsg.innerText = "🎉 Booking Successful!";
+  }
+});
+</script>
+
+</body>
+</html>
